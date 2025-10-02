@@ -1,0 +1,21 @@
+<h2>Buscar Deputados por Partido</h2>
+
+<form [formGroup]="form" (ngSubmit)="buscar()">
+  <label for="partido">Sigla do Partido:</label>
+  <input id="partido" formControlName="partido" type="text" />
+
+  <div *ngIf="form.controls['partido'].invalid && form.controls['partido'].touched" style="color:red;">
+    Digite ao menos 2 letras (ex: PT, PL, UNIÃO).
+  </div>
+
+  <button type="submit">Buscar</button>
+</form>
+
+<div *ngIf="carregando">Carregando...</div>
+<div *ngIf="erro" style="color:red;">{{ erro }}</div>
+
+<ul *ngIf="deputados.length > 0">
+  <li *ngFor="let dep of deputados">
+    <strong>{{ dep.nome }}</strong> - {{ dep.siglaPartido }}/{{ dep.siglaUf }}
+  </li>
+</ul>

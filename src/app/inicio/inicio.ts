@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { DeputadoService } from '../model/deputado-service';
+import { DeputadoService } from '../model/deputado-service.service';
 import { Deputado } from '../model/deputado';
 
 @Component({
