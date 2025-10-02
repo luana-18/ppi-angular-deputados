@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { DeputadoService } from './deputado-service.service'; 
+import { DeputadoService } from '../../deputados.service';
 
 @Component({
   selector: 'app-buscar-deputado',
@@ -12,11 +12,13 @@ export class BuscarDeputadoComponent {
   carregando = false;
   erro = '';
 
-  form = this.fb.group({
+ form: any;
+
+constructor(private fb: FormBuilder, private deputadoService: DeputadoService) {
+  this.form = this.fb.group({
     partido: ['', [Validators.required, Validators.minLength(2)]]
   });
-
-  constructor(private fb: FormBuilder, private deputadoService: DeputadoService) {}
+}
 
   buscar() {
     this.erro = '';
