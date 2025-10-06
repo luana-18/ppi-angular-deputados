@@ -1,24 +1,28 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule } from '@angular/forms';
 import { FormBuilder, Validators } from '@angular/forms';
-import { DeputadoService } from '../../deputados.service';
+import { DeputadoService } from '../model/deputado-service.service';
 
 @Component({
   selector: 'app-buscar-deputado',
-  templateUrl: './buscar-deputado.component.html',
-  styleUrls: ['./buscar-deputado.component.css']
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
+  templateUrl: './buscar-deputado.html',
+  styleUrls: ['./buscar-deputado.css']
 })
 export class BuscarDeputadoComponent {
   deputados: any[] = [];
   carregando = false;
   erro = '';
 
- form: any;
+  form: any;
 
-constructor(private fb: FormBuilder, private deputadoService: DeputadoService) {
-  this.form = this.fb.group({
-    partido: ['', [Validators.required, Validators.minLength(2)]]
-  });
-}
+  constructor(private fb: FormBuilder, private deputadoService: DeputadoService) {
+    this.form = this.fb.group({
+      partido: ['', [Validators.required, Validators.minLength(2)]]
+    });
+  }
 
   buscar() {
     this.erro = '';
